@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>國小生橋牌夏令營｜兒童邏輯思考與合作力課程</title>
+  <meta name="description" content="專為國小孩子設計的橋牌夏令營，零基礎可參加。透過橋牌與 MiniBridge 遊戲，引導孩子練習邏輯推理、專注記憶、溝通表達與團隊合作。" />
+
+  <style>
+    :root {
+      --primary: #1f4e79;
+      --primary-dark: #163a5a;
+      --accent: #f6a623;
+      --accent-soft: #fff3dc;
+      --green: #2f855a;
+      --text: #1f2933;
+      --muted: #5f6c7b;
+      --light: #f7f9fc;
+      --white: #ffffff;
+      --border: #dce3eb;
+      --danger: #b83232;
+      --shadow: 0 12px 30px rgba(22, 58, 90, 0.12);
+      --radius: 18px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: var(--primary-dark);
+      color: var(--white);
+      font-size: 14px;
+      padding: 8px 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand strong {
+      color: var(--primary);
+      font-size: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #2b1a00;
+      box-shadow: 0 10px 20px rgba(246, 166, 35, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #f09915;
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top left, rgba(246, 166, 35, 0.24), transparent 34%),
+        linear-gradient(135deg, #edf6ff 0%, #ffffff 54%, #fff8ec 100%);
+      padding: 72px 0 56px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #8a5700;
+      border: 1px solid #ffe1a8;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin: 0;
+      color: #12263a;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3vw, 40px);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .lead {
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -16px -16px auto auto;
+      width: 120px;
+      height: 120px;
+      background: var(--accent);
+      opacity: 0.18;
+      border-radius: 30px;
+      transform: rotate(12deg);
+      z-index: -1;
+    }
+
+    .card-visual {
+      min-height: 270px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(31, 78, 121, 0.92), rgba(31, 78, 121, 0.62)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 8px, transparent 8px 16px);
+      color: var(--white);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .playing-cards {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      width: 72px;
+      height: 102px;
+      background: var(--white);
+      color: var(--primary);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+      transform: rotate(-4deg);
+    }
+
+    .mini-card:nth-child(2) {
+      color: var(--danger);
+      transform: rotate(5deg) translateY(12px);
+    }
+
+    .mini-card:nth-child(3) {
+      transform: rotate(-2deg);
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--light);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pain-card,
+    .value-card,
+    .step-card,
+    .teacher-card,
+    .result-card,
+    .faq-item,
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(22, 58, 90, 0.06);
+    }
+
+    .pain-card span,
+    .value-card span,
+    .result-card span {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: #8a5700;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .bg-light {
+      background: var(--light);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .value-card p,
+    .pain-card p,
+    .step-card p,
+    .teacher-card p,
+    .result-card p {
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .info-table th {
+      width: 32%;
+      background: #f0f5fa;
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .price-card h3 {
+      color: var(--white);
+    }
+
+    .price {
+      font-size: 42px;
+      font-weight: 900;
+      margin: 10px 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .price small {
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .price-card ul {
+      padding-left: 20px;
+      margin: 18px 0 24px;
+    }
+
+    .price-card li {
+      margin: 8px 0;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .photo-placeholder {
+      min-height: 380px;
+      border-radius: var(--radius);
+      border: 2px dashed #b9c6d3;
+      background:
+        linear-gradient(135deg, rgba(31, 78, 121, 0.06), rgba(246, 166, 35, 0.08));
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 26px;
+    }
+
+    .teacher-card ul {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .teacher-card li {
+      margin: 8px 0;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      min-height: 210px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(31, 78, 121, 0.12), rgba(246, 166, 35, 0.18));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .testimonial {
+      margin-top: 24px;
+      background: var(--white);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(22, 58, 90, 0.06);
+    }
+
+    .testimonial p {
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .testimonial strong {
+      display: block;
+      color: var(--primary);
+      margin-top: 12px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .faq-question span {
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .faq-answer {
+      display: none;
+      color: var(--muted);
+      padding-top: 12px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .form-section {
+      background:
+        radial-gradient(circle at top right, rgba(246, 166, 35, 0.22), transparent 32%),
+        linear-gradient(135deg, #eef6ff, #ffffff);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #12263a;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.12);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .privacy-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #102a43;
+      color: var(--white);
+      padding: 44px 0 92px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+      gap: 28px;
+    }
+
+    footer h3 {
+      color: var(--white);
+      font-size: 19px;
+    }
+
+    footer p,
+    footer li {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 15px;
+    }
+
+    footer ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+
+    .sticky-mobile-cta {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      box-shadow: 0 -8px 20px rgba(22, 58, 90, 0.1);
+      gap: 10px;
+    }
+
+    .sticky-mobile-cta .btn {
+      flex: 1;
+      padding: 13px 12px;
+      font-size: 15px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tag {
+      background: #eef6ff;
+      color: var(--primary);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    @media (max-width: 940px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .info-grid,
+      .teacher-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .value-grid,
+      .steps,
+      .pain-grid,
+      .result-grid,
+      .gallery,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .hero {
+        padding: 48px 0 44px;
+      }
+
+      .hero-points,
+      .value-grid,
+      .steps,
+      .pain-grid,
+      .result-grid,
+      .gallery,
+      .footer-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        display: none;
+      }
+
+      .nav {
+        height: 64px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .playing-cards {
+        justify-content: center;
+      }
+
+      .mini-card {
+        width: 62px;
+        height: 88px;
+      }
+
+      .sticky-mobile-cta {
+        display: flex;
+      }
+
+      footer {
+        padding-bottom: 110px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div>國小生橋牌夏令營｜零基礎可參加｜小班制招生中</div>
+      <div>洽詢電話：02-0000-0000　｜　LINE：@yourlineid</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <strong>你的橋藝教室名稱</strong>
+        <span>Bridge Summer Camp for Kids</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主選單">
+        <a href="#why">為什麼學橋牌</a>
+        <a href="#course">課程內容</a>
+        <a href="#info">梯次費用</a>
+        <a href="#teacher">師資介紹</a>
+        <a href="#faq">常見問題</a>
+        <a class="btn btn-primary" href="#signup">預約諮詢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">暑假限定｜國小生橋牌入門營</div>
+          <h1>讓孩子在遊戲中練習邏輯、專注與合作</h1>
+          <p class="lead">
+            專為國小孩子設計的橋牌夏令營，從簡化規則與 MiniBridge 開始，
+            帶孩子透過觀察、推理、記憶與團隊合作，建立有趣又扎實的思考練習。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#signup">立即預約諮詢</a>
+            <a class="btn btn-outline" href="#info">查看梯次與費用</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="point"><span class="check">✓</span><span>適合國小學生，零基礎可參加</span></div>
+            <div class="point"><span class="check">✓</span><span>小班制教學，降低學習壓力</span></div>
+            <div class="point"><span class="check">✓</span><span>練習邏輯推理、記憶與專注</span></div>
+            <div class="point"><span class="check">✓</span><span>學習溝通、合作與面對輸贏</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-visual">
+            <div>
+              <h2 style="color:#fff; font-size:30px;">Bridge Camp</h2>
+              <p style="opacity:0.88;">不是單純玩牌，而是讓孩子學會思考下一步。</p>
+            </div>
+
+            <div class="playing-cards" aria-hidden="true">
+              <div class="mini-card">♠</div>
+              <div class="mini-card">♥</div>
+              <div class="mini-card">♣</div>
+            </div>
+
+            <div>
+              <strong>國小一至六年級</strong>
+              <p style="opacity:0.88;">依年齡與程度分組，引導孩子循序入門。</p>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>家長最常問：</strong>橋牌會不會太難？<br />
+            我們會從孩子能理解的遊戲任務開始，不要求一開始記住複雜規則。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pain">
+      <div class="container">
+        <div class="section-head center">
+          <h2>這個暑假，不只讓孩子放電，也讓孩子練習思考</h2>
+          <p class="section-subtitle">
+            橋牌是一種需要等待、觀察、判斷與合作的心智遊戲，很適合作為國小孩子的暑期學習體驗。
+          </p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span>1</span>
+            <h3>減少被動滑 3C</h3>
+            <p>透過面對面互動與實體遊戲任務，讓孩子在暑假有更多專注、思考與表達的機會。</p>
+          </article>
+
+          <article class="pain-card">
+            <span>2</span>
+            <h3>練習耐心思考</h3>
+            <p>孩子需要觀察已知線索、記住出過的牌，並判斷下一步怎麼做，而不是只靠反應。</p>
+          </article>
+
+          <article class="pain-card">
+            <span>3</span>
+            <h3>學會和夥伴合作</h3>
+            <p>橋牌是搭檔遊戲，孩子會練習遵守規則、尊重對手，也學習和夥伴一起完成目標。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="bg-light">
+      <div class="container">
+        <div class="section-head">
+          <h2>為什麼讓國小孩子學橋牌？</h2>
+          <p class="section-subtitle">
+            橋牌不是以速度取勝，而是讓孩子在每一局中練習「我知道什麼、我還缺什麼、我可以怎麼判斷」。
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card">
+            <span>推</span>
+            <h3>邏輯推理</h3>
+            <p>從牌面與出牌順序中找線索，練習推測、判斷與修正策略。</p>
+          </article>
+
+          <article class="value-card">
+            <span>專</span>
+            <h3>專注記憶</h3>
+            <p>孩子需要記住已出的牌、觀察對手與搭檔的選擇，培養持續專注。</p>
+          </article>
+
+          <article class="value-card">
+            <span>數</span>
+            <h3>數感與機率</h3>
+            <p>透過點數、牌型與勝率概念，建立基礎數感與風險判斷。</p>
+          </article>
+
+          <article class="value-card">
+            <span>合</span>
+            <h3>溝通合作</h3>
+            <p>學習和搭檔建立默契，在規則中合作，也練習面對輸贏。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="course">
+      <div class="container">
+        <div class="section-head center">
+          <h2>零基礎也能參加：從遊戲規則到 MiniBridge 實戰</h2>
+          <p class="section-subtitle">
+            正式橋牌有一定深度，所以課程會先從孩子容易理解的簡化玩法開始，再逐步帶入橋牌核心概念。
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <h3>認識牌與基本規則</h3>
+            <p>認識花色、點數、輪流出牌與遊戲禮儀，讓孩子先建立安全感與參與感。</p>
+          </article>
+
+          <article class="step-card">
+            <h3>MiniBridge 入門</h3>
+            <p>使用簡化橋牌降低門檻，練習觀察牌型、計算點數與完成任務。</p>
+          </article>
+
+          <article class="step-card">
+            <h3>策略判斷與復盤</h3>
+            <p>引導孩子思考為什麼這樣出牌，學會從錯誤中修正，而不是只看結果。</p>
+          </article>
+
+          <article class="step-card">
+            <h3>分組對局與成果回饋</h3>
+            <p>透過小型對局累積經驗，老師協助孩子整理自己的思考過程。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="info" class="bg-light">
+      <div class="container">
+        <div class="section-head">
+          <h2>營隊梯次與報名資訊</h2>
+          <p class="section-subtitle">
+            以下內容請替換成實際招生資料。建議投放廣告前，時間、地點、費用與退費規則都要清楚呈現。
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <th>招生對象</th>
+                  <td>國小一至六年級，依年齡與程度分組</td>
+                </tr>
+                <tr>
+                  <th>適合程度</th>
+                  <td>零基礎可參加，有桌遊、棋類或數學遊戲經驗尤佳</td>
+                </tr>
+                <tr>
+                  <th>營隊梯次</th>
+                  <td>
+                    第 1 梯：2026/07/06–2026/07/10<br />
+                    第 2 梯：2026/07/20–2026/07/24<br />
+                    第 3 梯：2026/08/03–2026/08/07
+                  </td>
+                </tr>
+                <tr>
+                  <th>上課時間</th>
+                  <td>上午班 09:00–12:00｜下午班 14:00–17:00｜可依實際規劃調整</td>
+                </tr>
+                <tr>
+                  <th>上課地點</th>
+                  <td>請填入教室地址，例如：台北市○○區○○路 00 號 0 樓</td>
+                </tr>
+                <tr>
+                  <th>班級人數</th>
+                  <td>每班建議 8–12 人，小班制照顧孩子學習狀況</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="price-card">
+            <h3>夏令營費用</h3>
+            <div class="price">NT$ 8,800 <small>/ 梯</small></div>
+            <p>早鳥優惠價：NT$ 7,900｜請依實際價格調整</p>
+
+            <ul>
+              <li>費用包含教材、牌具使用、講義與課程活動</li>
+              <li>手足同行或舊生報名可設定優惠</li>
+              <li>每梯名額有限，額滿即關閉報名</li>
+              <li>退費與請假規則請於報名前確認</li>
+            </ul>
+
+            <a class="btn btn-primary" href="#signup">我要詢問名額</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacher">
+      <div class="container">
+        <div class="section-head">
+          <h2>由專業橋藝老師帶領，讓孩子安心入門</h2>
+          <p class="section-subtitle">
+            家長在意的不只是孩子學什麼，也包含老師是否懂得引導孩子、照顧程度差異與維持課堂秩序。
+          </p>
+        </div>
+
+        <div class="teacher-grid">
+          <div class="photo-placeholder">
+            <div>
+              <strong>老師或教室照片放置區</strong>
+              <p>請替換成真實師資照、教室環境照或孩子上課互動照。</p>
+            </div>
+          </div>
+
+          <article class="teacher-card">
+            <h3>師資介紹</h3>
+            <p>
+              本課程由具備橋牌教學經驗的老師帶領，課程設計以國小孩子能理解的方式進行，
+              透過遊戲任務、分組練習與老師帶領復盤，協助孩子逐步建立橋牌基礎與思考習慣。
+            </p>
+
+            <ul>
+              <li>熟悉兒童與初學者橋牌教學</li>
+              <li>從簡化規則開始，不要求孩子一開始記住複雜系統</li>
+              <li>小班制分組引導，照顧孩子程度差異</li>
+              <li>課程中重視邏輯表達、合作禮儀與學習動機</li>
+              <li>可於課後提供簡短學習回饋，讓家長了解孩子表現</li>
+            </ul>
+
+            <div class="tag-row">
+              <span class="tag">零基礎友善</span>
+              <span class="tag">小班制</span>
+              <span class="tag">遊戲式學習</span>
+              <span class="tag">重視復盤</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="bg-light">
+      <div class="container">
+        <div class="section-head center">
+          <h2>孩子參加後，可以帶走的不只是橋牌規則</h2>
+          <p class="section-subtitle">
+            我們希望孩子不只是「會玩」，更能說出自己的判斷，理解合作的重要，並建立面對挑戰的態度。
+          </p>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-card">
+            <span>✓</span>
+            <h3>理解基礎玩法</h3>
+            <p>認識橋牌與 MiniBridge 的基本流程，能參與簡化對局。</p>
+          </article>
+
+          <article class="result-card">
+            <span>✓</span>
+            <h3>練習說明想法</h3>
+            <p>孩子會被鼓勵說出自己的出牌理由，訓練邏輯表達。</p>
+          </article>
+
+          <article class="result-card">
+            <span>✓</span>
+            <h3>累積合作經驗</h3>
+            <p>在搭檔任務中學習溝通、等待、尊重規則與承擔結果。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>課堂照片與家長回饋</h2>
+          <p class="section-subtitle">
+            建議放入真實照片與見證。若目前沒有夏令營照片，可先放教室環境、師生互動或過往課程照。
+          </p>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item">照片放置區 1<br />孩子分組練習</div>
+          <div class="gallery-item">照片放置區 2<br />老師帶領復盤</div>
+          <div class="gallery-item">照片放置區 3<br />教室環境</div>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            「原本擔心孩子會覺得太難，但老師用遊戲方式帶入，他回家後還會主動跟我們說今天怎麼判斷出牌。」
+          </p>
+          <strong>小三學員家長｜範例見證，請替換成真實內容</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-light">
+      <div class="container">
+        <div class="section-head center">
+          <h2>家長常見問題</h2>
+          <p class="section-subtitle">
+            報名前，先了解孩子是否適合、課程如何進行，以及相關注意事項。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question" type="button">
+              孩子完全沒接觸過橋牌，可以參加嗎？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              可以。課程會從撲克牌基礎、簡化規則與遊戲任務開始，不需要事先學過橋牌。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              橋牌會不會太難？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              正式橋牌確實有一定深度，所以營隊會採用適合國小孩子的入門方式，先從 MiniBridge 與簡化任務開始。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              這是玩牌嗎？會不會涉及賭博？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              課程不涉及金錢下注，重點是邏輯思考、記憶觀察、團隊合作與規則學習。橋牌在課程中被設計為心智遊戲與教育活動。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              低年級和高年級會一起上嗎？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              建議依年齡與程度分組，讓孩子在適合的難度中學習。實際分組方式可依報名狀況調整。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              需要自備牌具或教材嗎？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              通常不需要。教室會提供課程所需牌具與教材。孩子可自備水壺、鉛筆與個人物品。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              請假或退費規則是什麼？
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              請於此處放入正式請假與退費規則。例如：開課前 14 日取消可全額退費，開課前 7 日取消酌收行政費，開課後恕不退費。實際規則請依教室政策調整。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup" class="form-section">
+      <div class="container form-grid">
+        <div>
+          <div class="eyebrow">立即預約諮詢</div>
+          <h2>想知道孩子適合哪一梯？留下資料由專人協助說明</h2>
+          <p class="section-subtitle">
+            填寫表單後，我們會與您聯繫，說明課程內容、梯次名額、費用與報名流程。
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">可先諮詢再決定</span>
+            <span class="tag">國小零基礎可參加</span>
+            <span class="tag">小班制名額有限</span>
+          </div>
+
+          <div class="notice">
+            <strong>提醒：</strong>這份 HTML 範本的表單目前只是前端示範，不會真的送出資料。
+            正式使用時，請串接 Google 表單、表單系統、CRM 或網站後台。
+          </div>
+        </div>
+
+        <form class="form-card" id="leadForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="parentName">家長姓名 <span class="required">*</span></label>
+              <input id="parentName" name="家長姓名" type="text" placeholder="請輸入家長姓名" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">聯絡電話 <span class="required">*</span></label>
+              <input id="phone" name="聯絡電話" type="tel" placeholder="09xx-xxx-xxx" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="lineId">LINE ID</label>
+              <input id="lineId" name="LINE ID" type="text" placeholder="方便聯繫的 LINE ID" />
+            </div>
+
+            <div class="field">
+              <label for="grade">孩子年級 <span class="required">*</span></label>
+              <select id="grade" name="孩子年級" required>
+                <option value="">請選擇</option>
+                <option>小一</option>
+                <option>小二</option>
+                <option>小三</option>
+                <option>小四</option>
+                <option>小五</option>
+                <option>小六</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="session">想了解的梯次</label>
+            <select id="session" name="想了解的梯次">
+              <option value="">尚未決定，想先諮詢</option>
+              <option>第 1 梯：2026/07/06–2026/07/10</option>
+              <option>第 2 梯：2026/07/20–2026/07/24</option>
+              <option>第 3 梯：2026/08/03–2026/08/07</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experience">孩子是否有橋牌、桌遊或棋類經驗？</label>
+            <select id="experience" name="孩子經驗">
+              <option>完全沒有，零基礎</option>
+              <option>有玩過桌遊或棋類</option>
+              <option>有接觸過撲克牌遊戲</option>
+              <option>曾學過橋牌或 MiniBridge</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">想詢問的問題</label>
+            <textarea id="message" name="想詢問的問題" placeholder="例如：孩子比較怕生、想了解是否適合低年級、想詢問費用或名額等。"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;">送出諮詢資料</button>
+
+          <p class="privacy-note">
+            送出資料代表您同意教室與您聯繫課程相關事宜。正式上線時，建議連結完整隱私權政策與個資使用說明。
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>你的橋藝教室名稱</h3>
+        <p>
+          專注於橋牌推廣、兒童邏輯思考課程與橋藝教學。請將此區替換成教室的正式介紹。
+        </p>
+      </div>
+
+      <div>
+        <h3>聯絡方式</h3>
+        <ul>
+          <li>電話：02-0000-0000</li>
+          <li>LINE：@yourlineid</li>
+          <li>Email：hello@example.com</li>
+          <li>地址：台北市○○區○○路 00 號</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>報名前請確認</h3>
+        <ul>
+          <li>梯次時間與名額</li>
+          <li>請假與退費規則</li>
+          <li>接送時間與安全規範</li>
+          <li>個資蒐集與隱私權政策</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-mobile-cta">
+    <a class="btn btn-secondary" href="tel:0200000000">電話諮詢</a>
+    <a class="btn btn-primary" href="#signup">預約報名</a>
+  </div>
+
+  <script>
+    // FAQ 展開收合
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-question");
+      const icon = button.querySelector("span");
+
+      button.addEventListener("click", () => {
+        item.classList.toggle("active");
+        icon.textContent = item.classList.contains("active") ? "－" : "＋";
+      });
+    });
+
+    // 靜態表單示範：正式上線時請改成串接 Google 表單、CRM 或網站後台
+    const leadForm = document.getElementById("leadForm");
+
+    leadForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      alert(
+        "表單已送出示範。\n\n目前這是靜態 HTML 範本，不會真的寄出資料。\n正式投放前，請將表單串接到 Google 表單、CRM 或網站後台。"
+      );
+
+      leadForm.reset();
+    });
+  </script>
+</body>
+</html>
